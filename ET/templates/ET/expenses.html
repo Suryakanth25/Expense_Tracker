@@ -1,0 +1,19 @@
+<h1>Expense Tracker</h1>
+<form method="POST">
+    {% csrf_token %}
+    {{form.as_p}}
+    <button type="submit">Add Expense</button>
+</form>
+<hr>
+{% if expenses %}
+<h2>All Expenses</h2>
+<ul>
+    {% for expense in expenses %}
+    <li>Expense Title: {{expense.title}}</li>
+    <li>Amount: ₹{{expense.amount}}</li>
+    <li>Category: {{expense.category}}</li>
+    <li>Date: {{expense.date}}</li><br>
+    {% endfor %}
+</ul>
+<a href="{% url 'summarize' %}">Summarize Expenses</a>
+{% endif %}
